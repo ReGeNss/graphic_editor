@@ -23,9 +23,11 @@ import entities.ToolBarData
 import interfaces.Editor
 import interfaces.Shape
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import shapes.OOLine.OOLineShape
 import shapes.ellipse.EllipseShape
 import shapes.line.LineShape
 import shapes.PointShape
+import shapes.cube.CubeShape
 import shapes.rect.RectShape
 
 @Composable
@@ -106,6 +108,38 @@ fun App(selectedEditor: MutableState<Editors>) {
                                 modifier = Modifier,
                                 onDraw = {
                                     EllipseShape().run {
+                                        set(x=Offset(-15f,-10f), y=Offset(15f,10f))
+                                        show()
+                                    }
+                                }
+                            )
+                        }
+                    ),
+                    ToolBarData(
+                        onClick = {selectedEditor.value = Editors.CUBE},
+                        trip = Editors.CUBE.title,
+                        value = Editors.CUBE,
+                        content = {
+                            Canvas(
+                                modifier = Modifier,
+                                onDraw = {
+                                    CubeShape({ LineShape()}, {RectShape()}, Offset(5f,-5f)).run {
+                                        set(x=Offset(0f,0f), y=Offset(15f,15f))
+                                        show()
+                                    }
+                                }
+                            )
+                        }
+                    ),
+                    ToolBarData(
+                        onClick = {selectedEditor.value = Editors.OOLINE},
+                        trip = Editors.OOLINE.title,
+                        value = Editors.OOLINE,
+                        content = {
+                            Canvas(
+                                modifier = Modifier,
+                                onDraw = {
+                                    OOLineShape({ LineShape() }, { EllipseShape()}, 5f).run {
                                         set(x=Offset(-15f,-10f), y=Offset(15f,10f))
                                         show()
                                     }

@@ -1,8 +1,10 @@
 package entities
 
 import androidx.compose.runtime.MutableState
+import editors.CubeEditor
 import editors.EllipseEditor
 import editors.LineEditor
+import editors.OOLineEditor
 import editors.PointEditor
 import editors.RectEditor
 import interfaces.Editor
@@ -27,6 +29,16 @@ enum class Editors(val title: String) {
     LINE("Лінія") {
         override fun create(shapes: MutableState<List<Shape>>): Editor {
             return LineEditor(shapes)
+        }
+    },
+    CUBE("Куб") {
+        override fun create(shapes: MutableState<List<Shape>>): Editor {
+            return CubeEditor(shapes)
+        }
+    },
+    OOLINE("ООлінія") {
+        override fun create(shapes: MutableState<List<Shape>>): Editor {
+            return OOLineEditor(shapes)
         }
     };
 

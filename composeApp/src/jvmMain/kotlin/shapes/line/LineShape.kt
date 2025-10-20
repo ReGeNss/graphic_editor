@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import interfaces.Shape
 
-class LineShape() : Shape() {
+class LineShape() : LineGeometry() {
     override fun DrawScope.show() {
         drawLine(
             brush = SolidColor(Color.Companion.Black),
