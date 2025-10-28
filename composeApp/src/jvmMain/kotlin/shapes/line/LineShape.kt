@@ -1,17 +1,13 @@
 package shapes.line
 
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import interfaces.Shape
+import shapes.BaseShape
 
-class LineShape() : LineGeometry() {
-    override fun DrawScope.show() {
-        drawLine(
-            brush = SolidColor(Color.Companion.Black),
-            start = x,
-            end = y,
-        )
-    }
-
+class LineShape(): BaseShape(), ILine {
+    override val brush: Brush = SolidColor(Color.Companion.Black)
+    override val pathEffect: PathEffect? = null
 }

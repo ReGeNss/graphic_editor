@@ -3,10 +3,11 @@ package editors
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.geometry.Offset
 import interfaces.Editor
-import interfaces.Shape
+import interfaces.IShape
+import shapes.BaseShape
 import kotlin.collections.plus
 
-abstract class ShapeEditor(shapes: MutableState<List<Shape>>): Editor(shapes) {
+abstract class ShapeEditor(shapes: MutableState<List<IShape>>): Editor(shapes) {
     private var previewVisible: Boolean = false
     private var start: Offset = Offset.Zero
 
@@ -31,7 +32,7 @@ abstract class ShapeEditor(shapes: MutableState<List<Shape>>): Editor(shapes) {
         shapes.value += preview
     }
 
-    protected abstract fun createShape(): Shape
-    protected abstract fun createPreviewShape(): Shape
+    protected abstract fun createShape(): IShape
+    protected abstract fun createPreviewShape(): IShape
 
 }

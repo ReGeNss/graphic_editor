@@ -3,10 +3,11 @@ package editors
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.geometry.Offset
 import interfaces.Editor
-import interfaces.Shape
+import interfaces.IShape
+import shapes.BaseShape
 import shapes.PointShape
 
-class PointEditor(shapes: MutableState<List<Shape>>): Editor(shapes) {
+class PointEditor(shapes: MutableState<List<IShape>>): Editor(shapes) {
     override fun onLBDown(position: Offset) {}
 
     override fun onLBUp(position: Offset) {

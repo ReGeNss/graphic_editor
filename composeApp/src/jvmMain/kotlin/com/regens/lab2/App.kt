@@ -11,7 +11,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -21,7 +20,8 @@ import entities.Editors
 import entities.MenuItem
 import entities.ToolBarData
 import interfaces.Editor
-import interfaces.Shape
+import interfaces.IShape
+import shapes.BaseShape
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import shapes.OOLine.OOLineShape
 import shapes.ellipse.EllipseShape
@@ -34,7 +34,7 @@ import shapes.rect.RectShape
 @Preview
 fun App(selectedEditor: MutableState<Editors>) {
     MaterialTheme {
-        val shapes = remember { mutableStateOf(listOf<Shape>()) }
+        val shapes = remember { mutableStateOf(listOf<IShape>()) }
         Column(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.primaryContainer)
@@ -62,7 +62,7 @@ fun App(selectedEditor: MutableState<Editors>) {
                                 onDraw = {
                                     PointShape().run {
                                         set(x = Offset(0f,0f), y = Offset(0f,0f))
-                                        show()
+                                        show(this@Canvas)
                                     }
                                 }
                             )
@@ -79,8 +79,9 @@ fun App(selectedEditor: MutableState<Editors>) {
                                     x = Offset(0f, 0f),
                                     y = Offset(17f, 10f),
                                 )
-                                    show()
-                                } },
+                                    show(this@Canvas)
+                                }
+                                         },
                             )
                         }
                     ),
@@ -94,7 +95,7 @@ fun App(selectedEditor: MutableState<Editors>) {
                                 onDraw = {
                                     LineShape().run {
                                         set(x=Offset(-15f,-15f), y=Offset(15f,15f))
-                                        show()
+                                        show(this@Canvas)
                                     }
                                 }
                         ) }
@@ -109,7 +110,7 @@ fun App(selectedEditor: MutableState<Editors>) {
                                 onDraw = {
                                     EllipseShape().run {
                                         set(x=Offset(-15f,-10f), y=Offset(15f,10f))
-                                        show()
+                                        show(this@Canvas)
                                     }
                                 }
                             )
@@ -123,9 +124,9 @@ fun App(selectedEditor: MutableState<Editors>) {
                             Canvas(
                                 modifier = Modifier,
                                 onDraw = {
-                                    CubeShape({ LineShape()}, {RectShape()}, Offset(5f,-5f)).run {
+                                    CubeShape(Offset(5f,-5f)).run {
                                         set(x=Offset(0f,0f), y=Offset(15f,15f))
-                                        show()
+                                        show(this@Canvas)
                                     }
                                 }
                             )
@@ -139,9 +140,9 @@ fun App(selectedEditor: MutableState<Editors>) {
                             Canvas(
                                 modifier = Modifier,
                                 onDraw = {
-                                    OOLineShape({ LineShape() }, { EllipseShape()}, 5f).run {
+                                    OOLineShape( 5f).run {
                                         set(x=Offset(-15f,-10f), y=Offset(15f,10f))
-                                        show()
+                                        show(this@Canvas)
                                     }
                                 }
                             )

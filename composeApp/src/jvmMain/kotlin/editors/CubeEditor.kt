@@ -1,26 +1,21 @@
 package editors
 
 import androidx.compose.runtime.MutableState
-import interfaces.Editor
-import interfaces.Shape
+import interfaces.IShape
+import shapes.BaseShape
+import shapes.cube.CubePreviewShape
 import shapes.cube.CubeShape
 import shapes.line.LinePreviewShape
 import shapes.line.LineShape
 import shapes.rect.RectPreviewShape
 import shapes.rect.RectShape
 
-class CubeEditor(shapes: MutableState<List<Shape>>): ShapeEditor(shapes) {
-    override fun createShape(): Shape {
-        return CubeShape(
-            lineFactory = {LineShape()},
-            rectFactory = {RectShape()},
-        )
+class CubeEditor(shapes: MutableState<List<IShape>>): ShapeEditor(shapes) {
+    override fun createShape(): IShape {
+        return CubeShape()
     }
 
-    override fun createPreviewShape(): Shape {
-        return CubeShape(
-            lineFactory = { LinePreviewShape() },
-            rectFactory = { RectPreviewShape() },
-        )
+    override fun createPreviewShape(): IShape {
+        return CubePreviewShape()
     }
 }
